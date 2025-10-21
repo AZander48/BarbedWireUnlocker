@@ -28,6 +28,7 @@ public class BarbedWireUnlocker : BaseUnityPlugin
 
     // Manager instances
     public ConfigUI configUI = null!;
+    public BarbedWireModifier barbedWireModifier;
 
     private void Awake()
     {
@@ -47,6 +48,7 @@ public class BarbedWireUnlocker : BaseUnityPlugin
 
             // Initialize managers
             configUI = new ConfigUI(Logger, this);
+            barbedWireModifier = new BarbedWireModifier(Logger, this);
 
             // Initialize config UI
             configUI.InitializeConfigUI(Config);
@@ -136,6 +138,8 @@ public class BarbedWireUnlocker : BaseUnityPlugin
             var toolItem = GlobalSettings.Gameplay.BarbedWireTool;
             if (toolItem != null)
             {
+                if (!configUI.unlockBarbedWire.Value) configUI.unlockBarbedWire.Value = true;
+
                 if (!toolItem.IsUnlockedNotHidden)
                 {
                     if (configUI.debugMode.Value) Logger.LogInfo($"{toolItem.name} is not unlocked! Unlocking now...");
@@ -166,6 +170,8 @@ public class BarbedWireUnlocker : BaseUnityPlugin
             var toolItem = GlobalSettings.Gameplay.BarbedWireTool;
             if (toolItem != null)
             {
+                if (!configUI.unlockBarbedWireAtStart.Value) configUI.unlockBarbedWireAtStart.Value = true;
+
                 if (!toolItem.IsUnlockedNotHidden)
                 {
                     if (configUI.debugMode.Value) Logger.LogInfo($"{toolItem.name} is not unlocked! Unlocking now...");

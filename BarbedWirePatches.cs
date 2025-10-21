@@ -45,16 +45,20 @@ namespace BarbedWireUnlocker
 
                 if (plugin.configUI.unlockBarbedWireAtStart.Value)
                 {
+                    plugin.configUI.unlockBarbedWire.Value = true;
                     plugin.UnlockBarbedWireTool();
                     logger?.LogInfo("Barbed wire tool unlocked at start");
                 }
 
                 if (plugin.configUI.equipBarbedWireAtStart.Value)
                 {
-                    
+
                     plugin.EquipBarbedWireToolAtStart();
                     logger?.LogInfo("Barbed wire tool equipped at start");
                 }
+
+                plugin.barbedWireModifier.SetDamageDealtModifier();
+                plugin.barbedWireModifier.SetDamageTakenModifier();
             }
         }
     }

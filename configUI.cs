@@ -19,6 +19,8 @@ namespace BarbedWireUnlocker
         public ConfigEntry<bool> unlockBarbedWireAtStart = null!;
         public ConfigEntry<bool> equipBarbedWire = null!;
         public ConfigEntry<bool> equipBarbedWireAtStart = null!;
+        public ConfigEntry<float> damageDealtMultipler = null!;
+        public ConfigEntry<float> damageTakenMultipler = null!;
         public ConfigEntry<bool> readAllTools = null!;
 
         public ConfigUI(BepInEx.Logging.ManualLogSource logger, BarbedWireUnlocker barbedWireUnlocker)
@@ -34,6 +36,8 @@ namespace BarbedWireUnlocker
             unlockBarbedWire = config.Bind("Unlock", "Unlock Barbed Wire", false);
             equipBarbedWireAtStart = config.Bind("Equip", "Equip Barbed Wire At Start", false);
             equipBarbedWire = config.Bind("Equip", "Equip Barbed Wire", false);
+            damageDealtMultipler = config.Bind("Modifier", "Modifies Damage Dealt Multiplaer", 1.5f);
+            damageTakenMultipler = config.Bind("Modifier", "Modifies Damage Taken Multiplaer", 2.0f);
 
             readAllTools = config.Bind(
                 new ConfigDefinition("Barbed Wire Unlocker", "Read All Tools"),
@@ -75,6 +79,16 @@ namespace BarbedWireUnlocker
                 {
                     barbedWireUnlocker.UnequipBarbedWireTool();
                 }
+            };
+
+            damageDealtMultipler.SettingChanged += (sender, args) =>
+            {
+                barbedWireUnlocker.barbedWireModifier.SetDamageDealtModifier();
+            };
+
+            damageTakenMultipler.SettingChanged += (sender, args) =>
+            {
+                barbedWireUnlocker.barbedWireModifier.SetDamageTakenModifier();
             };
         }
     }
